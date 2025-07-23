@@ -10,7 +10,20 @@ app.get('/', (req, res) => {
 });
 
 const root = {
-    hello: () => "Hi, I'm Many!!"
+    product: () => {
+        return {
+            "id": 29837137,
+            "name": "Widget",
+            "description": "Beautiful widget to use in the garden",
+            "price": 34.76,
+            "soldout": false,
+            "stores":[
+                {store: "pasadena"},
+                {store:"los angels"}
+
+            ]
+        }
+    }
 }
 
 app.use('/graphql', graphqlHTTP({
