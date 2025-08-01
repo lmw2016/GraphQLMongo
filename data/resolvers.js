@@ -43,6 +43,26 @@ const resolvers = {
             throw new Error(error);
         }
 
+    },
+
+    updateProduct: async ({ input }) => {
+        try {
+            const updateProduct = await Widgets.findByIdAndUpdate({ _id: input.id }, input, { new: true });
+            return updateProduct;
+        }
+        catch (error) {
+            throw new Error(error);
+        }
+    },
+
+    deleteProduct: async ({ id }) => {
+        try {
+            await Widgets.deleteOne({ _id: id });
+            return "Successfully deleted widget";
+        }
+        catch (error) {
+            throw new Error(error);
+        }
     }
 }
 
